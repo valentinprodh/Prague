@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prague 2025 | Mon Projet de Césure Internationale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-burgundy: #8B2635;
+            --dark-navy: #1a2332;
+            --light-cream: #FAF8F3;
+            --accent-teal: #2C5F6F;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background: var(--light-cream);
+            overflow-x: hidden;
+        }
+        
+        /* HERO SECTION - Bannière parallax pleine largeur */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(26, 35, 50, 0.8), rgba(139, 38, 53, 0.7)), 
+                        url('https://images.unsplash.com/photo-1541849546-216549ae216d?w=1920') center/cover;
+            /* IMAGE SUGGESTION: Photo panoramique de Prague au coucher de soleil - Château de Prague, pont Charles, toits rouges */
+            background-attachment: fixed;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            animation: fadeInUp 1.5s ease;
+            padding: 0 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2em;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            animation: fadeIn 2s ease;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5em;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-shadow: 2px 4px 20px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+        
+        .hero-tagline {
+            font-size: 1.5em;
+            font-weight: 300;
+            margin-bottom: 50px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--primary-gold);
+            color: var(--dark-navy);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator i {
+            font-size: 2em;
+            color: white;
+            opacity: 0.8;
+        }
+        
+        /* NAVIGATION FIXE */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 35, 50, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar.scrolled {
+            padding: 15px 0;
+            background: rgba(26, 35, 50, 0.98);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+        
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* SECTIONS PRINCIPALES */
+        .section {
+            padding: 120px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .section-alternate {
+            background: white;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-navy);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-burgundy));
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 40px auto 80px;
+            line-height: 1.8;
+        }
+        
+        /* GALERIE PRAGUE - Slider interactif */
+        .prague-gallery {
+            position: relative;
+            height: 600px;
+            margin: 80px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .gallery-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .gallery-slide.active {
+            opacity: 1;
+        }
+        
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 60px 40px 40px;
+            font-size: 1.5em;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gallery-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+        }
+        
+        .gallery-btn {
+            background: rgba(255,255,255,0.3);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .gallery-btn:hover {
+            background: rgba(212, 175, 55, 0.9);
+            transform: scale(1.1);
+        }
+        
+        /* CARDS AVEC ICÔNES - Pourquoi une césure */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        .reason-card {
+            background: white;
+            padding: 50px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-burgundy));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .reason-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .reason-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .reason-icon {
+            font-size: 3.5em;
+            color: var(--primary-gold);
+            margin-bottom: 25px;
+            display: block;
+            transition: transform 0.3s;
+        }
+        
+        .reason-card:hover .reason-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .reason-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: var(--dark-navy);
+        }
+        
+        .reason-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        /* SECTION PRAGUE - Mise en page immersive */
+        .prague-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            margin: 80px 0;
+        }
+        
+        .highlight-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 500px;
+            cursor: pointer;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+        
+        .highlight-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .highlight-item:hover .highlight-image {
+            transform: scale(1.1);
+        }
+        
+        .highlight-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(26, 35, 50, 0.95));
+            color: white;
+            padding: 60px 35px 35px;
+            transform: translateY(60%);
+            transition: transform 0.4s ease;
+        }
+        
+        .highlight-item:hover .highlight-overlay {
+            transform: translateY(0);
+        }
+        
+        .highlight-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-overlay p {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.2s;
+        }
+        
+        .highlight-item:hover .highlight-overlay p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* IMAGE SUGGESTIONS pour prague-highlights:
+           - Pont Charles au lever du soleil
+           - Château de Prague illuminé la nuit
+           - Tramway rouge dans les rues pavées
+           - Place de la Vieille-Ville avec l'horloge astronomique
+           - Vue panoramique sur les toits de Prague
+           - Quartier étudiant animé avec cafés */
+        
+        /* TIMELINE VERTICALE ANIMÉE */
+        .timeline-container {
+            position: relative;
+            padding: 80px 0;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary-gold), var(--primary-burgundy));
+            transform: translateX(-50%);
+        }
+        
+        .timeline-progress {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 4px;
+            height: 0;
+            background: var(--primary-gold);
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--primary-gold);
+            transition: height 0.3s ease;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 100px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -30px;
+            border-left-color: white;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -30px;
+            border-right-color: white;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            width: 30px;
+            height: 30px;
+            background: var(--primary-gold);
+            border: 6px solid var(--light-cream);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(-50%) scale(1.3);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+        }
+        
+        .timeline-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-burgundy));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .timeline-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--dark-navy);
+            margin-bottom: 15px;
+        }
+        
+        .timeline-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        
+        /* BUDGET - Tableau interactif moderne */
+        .budget-section {
+            background: linear-gradient(135deg, var(--dark-navy), var(--accent-teal));
+            color: white;
+            padding: 100px 40px;
+            margin: 80px -40px;
+        }
+        
+        .budget-intro {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .budget-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+        
+        .budget-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 35px 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .budget-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .budget-card-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .budget-card-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .budget-card-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+        
+        .budget-card-period {
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+        
+        .budget-total {
+            max-width: 600px;
+            margin: 60px auto 0;
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid var(--primary-gold);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .budget-total-label {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .budget-total-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            color: var(--primary-gold);
+        }
+        
+        /* STATS ANIMÉES */
+        .stats-section {
+            background: white;
+            padding: 100px 40px;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            max-width: 1200px;
+            margin: 60px auto;
+        }
+        
+        .stat-item {
+            position: relative;
+        }
+        
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-burgundy));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1.2em;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .stat-icon {
+            font-size: 3em;
+            color: var(--primary-gold);
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+        
+        /* CARTE INTERACTIVE */
+        .map-section {
+            position: relative;
+            height: 600px;
+            margin: 80px -40px;
+            background: url('https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=1920') center/cover;
+            /* IMAGE SUGGESTION: Carte stylisée de l'Europe centrale avec Prague marquée */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .map-overlay {
+            background: rgba(26, 35, 50, 0.85);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        
+        .map-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        
+        .map-distances {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .map-distance-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .distance-city {
+            font-weight: 600;
+            font-size: 1.2em;
+            color: var(--primary-gold);
+            margin-bottom: 8px;
+        }
+        
+        .distance-time {
+            opacity: 0.9;
+        }
+        
+        /* MOTIVATIONS - Section personnelle avec image */
+        .motivations-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin: 100px 0;
+        }
+        
+        .motivations-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            position: relative;
+            height: 700px;
+        }
+        
+        .motivations-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .motivations-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* IMAGE SUGGESTION: Étudiant contemplant la vue de Prague depuis Petřín, 
+           ou personne marchant sur le pont Charles, atmosphère inspirante */
+        
+        .motivations-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: var(--dark-navy);
+            margin-bottom: 30px;
+        }
+        
+        .motivations-content p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            line-height: 1.9;
+        }
+        
+        .motivations-highlight {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(139, 38, 53, 0.1));
+            border-left: 4px solid var(--primary-gold);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--dark-navy);
+        }
+        
+        /* FOOTER ÉLÉGANT */
+        .footer {
+            background: var(--dark-navy);
+            color: white;
+            padding: 80px 40px 40px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: var(--primary-gold);
+        }
+        
+        .footer p {
+            font-size: 1.2em;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 50px 0;
+        }
+        
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .social-link:hover {
+            background: var(--primary-gold);
+            color: var(--dark-navy);
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+        }
+        
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.6;
+            font-size: 0.9em;
+        }
+        
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+        
+        /* CHAMPS À COMPLÉTER - Style moderne */
+        .complete-field {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-style: italic;
+            color: #856404;
+            display: inline-block;
+            border: 2px dashed #ffc107;
+            transition: all 0.3s ease;
+        }
+        
+        .complete-field:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.3);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5em; }
+            .section-title { font-size: 2.5em; }
+            .prague-highlights { grid-template-columns: 1fr; }
+            .motivations-section { grid-template-columns: 1fr; }
+            .timeline-line { left: 30px; }
+            .timeline-item { flex-direction: column !important; padding-left: 80px; }
+            .timeline-content { width: 100%; }
+            .timeline-dot { left: 30px; }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .nav-links { display: none; }
+            .section { padding: 80px 20px; }
+            .reasons-grid { grid-template-columns: 1fr; }
+            .budget-section { margin: 40px -20px; }
+            .map-section { margin: 40px -20px; height: 500px; }
+        }
+        
+        /* EFFET PARALLAX pour sections avec images de fond */
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* BOUTON SCROLL TO TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gold);
+            color: var(--dark-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- NAVIGATION FIXE -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Prague 2025</div>
+            <ul class="nav-links">
+                <li><a href="#cesure">La Césure</a></li>
+                <li><a href="#prague">Prague</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#budget">Budget</a></li>
+                <li><a href="#motivations">Motivations</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION - Bannière parallax immersive -->
+    <section class="hero parallax-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">Année de Césure 2025-2026</div>
+            <h1>Prague</h1>
+            <div class="hero-tagline">12 mois d'immersion au cœur de l'Europe</div>
+            <a href="#cesure" class="cta-button">Découvrir mon projet</a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- GALERIE PRAGUE - Slider interactif -->
+    <div class="prague-gallery">
+        <div class="gallery-slide active">
+            <!-- IMAGE: Pont Charles au lever du soleil, atmosphère dorée -->
+            <img src="https://images.unsplash.com/photo-1592906209472-a36b1f3782ef?w=1920" alt="Pont Charles Prague">
+            <div class="gallery-caption">Le Pont Charles, symbole historique de Prague</div>
+        </div>
+        <div class="gallery-slide">
+            <!-- IMAGE: Château de Prague illuminé la nuit -->
+            <img src="https://images.unsplash.com/photo-1541849546-216549ae216d?w=1920" alt="Château de Prague">
+            <div class="gallery-caption">Le Château de Prague dominant la ville</div>
+        </div>
+        <div class="gallery-slide">
+            <!-- IMAGE: Place de la Vieille-Ville avec horloge astronomique -->
+            <img src="https://images.unsplash.com/photo-1607265386926-37c529828101?w=1920" alt="Vieille-Ville Prague">
+            <div class="gallery-caption">La Place de la Vieille-Ville et son horloge astronomique</div>
+        </div>
+        <div class="gallery-slide">
+            <!-- IMAGE: Toits rouges de Prague vue panoramique -->
+            <img src="https://images.unsplash.com/photo-1541849546-216549ae216d?w=1920" alt="Toits de Prague">
+            <div class="gallery-caption">Les toits rouges emblématiques de Prague</div>
+        </div>
+        
+        <div class="gallery-controls">
+            <button class="gallery-btn" onclick="previousSlide()"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- SECTION CÉSURE -->
+    <section id="cesure" class="section">
+        <h2 class="section-title">Pourquoi une Césure Internationale ?</h2>
+        <p class="section-subtitle">Une année dédiée au développement personnel, académique et professionnel dans un environnement multiculturel stimulant.</p>
+        
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <i class="fas fa-user-graduate reason-icon"></i>
+                <h3>Développement Personnel</h3>
+                <p>Vivre à l'étranger pendant un an favorise l'autonomie, la capacité d'adaptation et la confiance en soi. C'est l'occasion de se découvrir dans un environnement nouveau et de développer une maturité unique.</p>
+            </div>
+            
+            <div class="reason-card">
+                <i class="fas fa-book-open reason-icon"></i>
+                <h3>Enrichissement Académique</h3>
+                <p>Étudier dans une université étrangère expose à de nouvelles méthodes pédagogiques et perspectives. Cette diversité d'approches stimule la créativité et encourage la pensée critique.</p>
+            </div>
+            
+            <div class="reason-card">
+                <i class="fas fa-globe-europe reason-icon"></i>
+                <h3>Ouverture Culturelle</h3>
+                <p>S'immerger dans une culture différente, découvrir de nouvelles façons de penser et de travailler. Une expérience qui élargit considérablement les horizons personnels et intellectuels.</p>
+            </div>
+            
+            <div class="reason-card">
+                <i class="fas fa-briefcase reason-icon"></i>
+                <h3>Immersion Professionnelle</h3>
+                <p>Réaliser un stage de six mois à l'étranger offre une expérience concrète du monde du travail international et permet de développer des compétences interculturelles très recherchées.</p>
+            </div>
+            
+            <div class="reason-card">
+                <i class="fas fa-rocket reason-icon"></i>
+                <h3>Gain de Maturité</h3>
+                <p>Gérer sa vie quotidienne dans un pays étranger, surmonter les défis de l'expatriation : autant d'expériences qui forgent le caractère et renforcent l'autonomie.</p>
+            </div>
+            
+            <div class="reason-card">
+                <i class="fas fa-chart-line reason-icon"></i>
+                <h3>Atout Carrière</h3>
+                <p>Un différenciateur majeur sur le marché de l'emploi. Les recruteurs valorisent les profils ayant démontré leur capacité à évoluer dans des environnements internationaux.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <h2 class="section-title">Prague en Chiffres</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <i class="fas fa-users stat-icon"></i>
+                <span class="stat-number">130K+</span>
+                <div class="stat-label">Étudiants</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-university stat-icon"></i>
+                <span class="stat-number">30+</span>
+                <div class="stat-label">Universités</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-euro-sign stat-icon"></i>
+                <span class="stat-number">800€</span>
+                <div class="stat-label">Budget mensuel</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-shield-alt stat-icon"></i>
+                <span class="stat-number">Top 10</span>
+                <div class="stat-label">Villes les plus sûres</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PRAGUE - Highlights visuels -->
+    <section id="prague" class="section section-alternate">
+        <h2 class="section-title">Pourquoi Prague ?</h2>
+        <p class="section-subtitle">Une destination qui combine excellence académique, dynamisme économique, richesse culturelle et qualité de vie exceptionnelle au cœur de l'Europe.</p>
+        
+        <div class="prague-highlights">
+            <div class="highlight-item">
+                <!-- IMAGE: Étudiants dans un café animé de Prague -->
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800" alt="Vie étudiante Prague" class="highlight-image">
+                <div class="highlight-overlay">
+                    <h3>Ville Étudiante Dynamique</h3>
+                    <p>Plus de 130 000 étudiants dont une forte proportion d'internationaux. Une atmosphère cosmopolite qui crée un environnement stimulant pour les études et les échanges interculturels.</p>
+                </div>
+            </div>
+            
+            <div class="highlight-item">
+                <!-- IMAGE: Architecture historique de Prague, rues pavées -->
+                <img src="https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=800" alt="Culture Prague" class="highlight-image">
+                <div class="highlight-overlay">
+                    <h3>Richesse Culturelle</h3>
+                    <p>Patrimoine mondial UNESCO, théâtres, musées, concerts et festivals tout au long de l'année. Une vie culturelle exceptionnelle dans un cadre architectural unique.</p>
+                </div>
+            </div>
+            
+            <div class="highlight-item">
+                <!-- IMAGE: Quartier d'affaires moderne de Prague -->
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800" alt="Business Prague" class="highlight-image">
+                <div class="highlight-overlay">
+                    <h3>Écosystème Économique Attractif</h3>
+                    <p>Hub européen pour la tech, services financiers, et industrie. De nombreuses opportunités de stages dans des entreprises internationales innovantes.</p>
+                </div>
+            </div>
+            
+            <div class="highlight-item">
+                <!-- IMAGE: Carte de l'Europe avec Prague au centre -->
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800" alt="Position Europe" class="highlight-image">
+                <div class="highlight-overlay">
+                    <h3>Position Stratégique</h3>
+                    <p>Au cœur de l'Europe : Berlin à 4h, Vienne à 3h, Budapest à 6h. Connexions aériennes directes vers toutes les capitales européennes.</p>
+                </div>
+            </div>
+            
+            <div class="highlight-item">
+                <!-- IMAGE: Restaurant ou marché avec prix abordables -->
+                <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800" alt="Coût vie Prague" class="highlight-image">
+                <div class="highlight-overlay">
+                    <h3>Coût de Vie Raisonnable</h3>
+                    <p>Qualité de vie élevée à un prix nettement inférieur aux autres capitales européennes. Budget étudiant confortable de 800-1000€/mois.</p>
+                </div>
+            </div>
+            
+            <div class="highlight-item">
+                <!-- IMAGE: Université Charles ou bibliothèque universitaire -->
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800" alt="Universités Prague" class="highlight-image">
+                <div class="highlight-overlay">
+                    <h3>Excellence Académique</h3>
+                    <p>Universités de renommée internationale dont l'Université Charles (fondée en 1348). Programmes en anglais et standards académiques élevés reconnus en Europe.</p>
+                    <p style="margin-top: 20px;"><span class="complete-field">Université visée : À compléter</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTE INTERACTIVE - Position géographique -->
+    <div class="map-section parallax-section">
+        <div class="map-overlay">
+            <h3><i class="fas fa-map-marked-alt"></i> Prague, Au Cœur de l'Europe</h3>
+            <p>Une position géographique idéale pour explorer le continent pendant les week-ends et vacances universitaires.</p>
+            
+            <div class="map-distances">
+                <div class="map-distance-item">
+                    <div class="distance-city"><i class="fas fa-train"></i> Berlin</div>
+                    <div class="distance-time">4h en train</div>
+                </div>
+                <div class="map-distance-item">
+                    <div class="distance-city"><i class="fas fa-train"></i> Vienne</div>
+                    <div class="distance-time">3h en train</div>
+                </div>
+                <div class="map-distance-item">
+                    <div class="distance-city"><i class="fas fa-train"></i> Budapest</div>
+                    <div class="distance-time">6h en train</div>
+                </div>
+                <div class="map-distance-item">
+                    <div class="distance-city"><i class="fas fa-plane"></i> Paris</div>
+                    <div class="distance-time">1h45 en vol</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION OBJECTIFS -->
+    <section class="section">
+        <h2 class="section-title">Mes Objectifs pour cette Césure</h2>
+        <p class="section-subtitle">Un projet structuré combinant études universitaires et expérience professionnelle pour maximiser les apprentissages et préparer mon avenir.</p>
+        
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <i class="fas fa-graduation-cap reason-icon"></i>
+                <h3>6 Mois d'Études Universitaires</h3>
+                <p>Approfondir mes connaissances dans mon domaine de spécialisation tout en découvrant de nouvelles approches pédagogiques. Participer à des projets collaboratifs multiculturels et développer mon réseau académique international.</p>
+                <p style="margin-top: 15px; font-weight: 600; color: var(--primary-burgundy);">Renforcement de l'anglais académique et professionnel</p>
+            </div>
+            
+            <div class="reason-card">
+                <i class="fas fa-building reason-icon"></i>
+                <h3>6 Mois de Stage Professionnel</h3>
+                <p>Immersion complète dans le monde du travail international. Contribuer à des projets concrets, développer des compétences techniques et managériales, et affiner mon projet professionnel.</p>
+                <p style="margin-top: 15px; font-weight: 600; color: var(--primary-burgundy);">Expérience terrain dans un environnement multiculturel</p>
+            </div>
+            
+            <div class="reason-card">
+                <i class="fas fa-puzzle-piece reason-icon"></i>
+                <h3>Compétences Ciblées</h3>
+                <p><strong>Linguistiques :</strong> Anglais professionnel + bases de tchèque<br>
+                <strong>Interculturelles :</strong> Travail en équipes multiculturelles<br>
+                <strong>Analytiques :</strong> Résolution de problèmes complexes<br>
+                <strong>Professionnelles :</strong> Compétences techniques du domaine</p>
+            </div>
+            
+            <div class="reason-card">
+                <i class="fas fa-trophy reason-icon"></i>
+                <h3>Impact sur mon Parcours</h3>
+                <p>Aborder le Master 2 avec une maturité accrue, une vision internationale et une expérience concrète. Constituer un différenciateur important sur le CV et développer un réseau professionnel européen précieux pour l'avenir.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROADMAP - Timeline animée -->
+    <section id="roadmap" class="section section-alternate">
+        <h2 class="section-title">Roadmap du Projet</h2>
+        <p class="section-subtitle">Un planning détaillé en 5 étapes pour assurer le succès de cette année internationale.</p>
+        
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div class="timeline-progress" id="timelineProgress"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-number">1</div>
+                    <h3>Préparation (Avant le départ)</h3>
+                    <p><strong><i class="fas fa-search"></i> Recherche approfondie :</strong> Comparaison des universités pragoises, contenus pédagogiques, modalités d'admission et partenariats internationaux.</p>
+                    <p><strong><i class="fas fa-file-alt"></i> Constitution du dossier :</strong> Relevés de notes, lettres de motivation, lettres de recommandation et attestations diverses.</p>
+                    <p><strong><i class="fas fa-language"></i> Préparation linguistique :</strong> Renforcement de l'anglais académique et initiation au tchèque de base pour faciliter le quotidien.</p>
+                    <p><strong><i class="fas fa-check-circle"></i> Démarches administratives :</strong> Validation de la césure auprès de l'établissement actuel et préparation des documents pour l'inscription à Prague.</p>
+                    <p style="margin-top: 20px;"><span class="complete-field"><i class="fas fa-calendar-alt"></i> Calendrier de préparation : À compléter selon deadlines</span></p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-number">2</div>
+                    <h3>Organisation Logistique</h3>
+                    <p><strong><i class="fas fa-euro-sign"></i> Budget détaillé :</strong> Élaboration d'un budget complet couvrant tous les aspects de la vie sur place pour une année.</p>
+                    <p><strong><i class="fas fa-home"></i> Recherche de logement :</strong> Options variées à Prague - résidences universitaires (200-400€/mois), colocations (300-500€/mois), ou studios (500-800€/mois). Privilégier un quartier bien desservi et proche de l'université.</p>
+                    <p><strong><i class="fas fa-shield-alt"></i> Assurances et santé :</strong> Souscription assurance santé internationale, obtention carte européenne d'assurance maladie.</p>
+                    <p><strong><i class="fas fa-plane"></i> Transport :</strong> Réservation billets d'avion et organisation du transport des affaires personnelles.</p>
+                    <p><strong><i class="fas fa-university"></i> Documents officiels :</strong> Passeport, carte d'identité, justificatifs d'études, ouverture potentielle d'un compte bancaire tchèque.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-number">3</div>
+                    <h3>Semestre d'Études (Mois 1 à 6)</h3>
+                    <p><strong><i class="fas fa-users"></i> Intégration :</strong> Participation active aux semaines d'orientation pour étudiants internationaux. Rencontres et informations pratiques essentielles.</p>
+                    <p><strong><i class="fas fa-book"></i> Adaptation académique :</strong> Découverte des méthodes pédagogiques tchèques, travail en autonomie accrue, projets de groupe internationaux. Une diversité enrichissante pour l'expérience académique.</p>
+                    <p><strong><i class="fas fa-heart"></i> Vie étudiante :</strong> Implication dans associations étudiantes, clubs culturels ou sportifs. Événements culturels, concerts, expositions et festivals pour approfondir la compréhension de la culture tchèque.</p>
+                    <p><strong><i class="fas fa-search-dollar"></i> Anticipation du stage :</strong> Début de la recherche de stage dès le 3-4ème mois pour sécuriser une opportunité de qualité correspondant aux objectifs professionnels.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-number">4</div>
+                    <h3>Stage Professionnel (Mois 7 à 12)</h3>
+                    <p><strong><i class="fas fa-industry"></i> Marché du travail pragois :</strong> Nombreuses opportunités dans la tech (Google, Microsoft, Oracle, startups), services financiers, conseil, industrie automobile (Škoda), tourisme, secteur créatif.</p>
+                    <p><strong><i class="fas fa-tasks"></i> Objectifs du stage :</strong> Acquérir une expérience concrète, développer des compétences techniques spécifiques, comprendre le fonctionnement d'une entreprise internationale, constituer un réseau professionnel durable.</p>
+                    <p><strong><i class="fas fa-globe"></i> Immersion multiculturelle :</strong> Collaboration quotidienne avec des collègues de nationalités différentes, adaptation aux codes professionnels locaux, contribution à des projets internationaux.</p>
+                    <p><strong><i class="fas fa-compass"></i> Validation du projet professionnel :</strong> Tester concrètement les aspirations de carrière, confirmer ou ajuster les choix d'orientation, identifier des opportunités pour l'après-Master.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-number">5</div>
+                    <h3>Retour et Valorisation</h3>
+                    <p><strong><i class="fas fa-medal"></i> Compétences acquises :</strong> Maîtrise renforcée de l'anglais, capacité démontrée à évoluer en environnement international, autonomie et maturité accrues, compétences techniques développées, vision élargie du domaine.</p>
+                    <p><strong><i class="fas fa-graduation-cap"></i> Impact sur le Master 2 :</strong> Vision plus claire des objectifs professionnels, meilleure compréhension du marché du travail, capacité renforcée à gérer des projets complexes en autonomie.</p>
+                    <p><strong><i class="fas fa-briefcase"></i> Atout carrière :</strong> Différenciateur significatif témoignant de curiosité intellectuelle, capacité d'initiative et ouverture internationale. Réseau développé précieux pour futures recherches d'emploi.</p>
+                    <p><strong><i class="fas fa-share-alt"></i> Valorisation :</strong> Mise à jour CV et LinkedIn, rédaction rapport de césure, partage d'expérience avec futurs candidats à la mobilité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUDGET - Section immersive -->
+    <section id="budget" class="budget-section">
+        <h2 class="section-title" style="color: white;">Budget Prévisionnel</h2>
+        <p class="budget-intro">Une estimation réaliste des dépenses mensuelles et annuelles à Prague, basée sur les standards actuels du coût de la vie dans la capitale tchèque.</p>
+        
+        <div class="budget-cards">
+            <div class="budget-card">
+                <span class="budget-card-icon">🏠</span>
+                <div class="budget-card-title">Logement</div>
+                <div class="budget-card-amount">400-600€</div>
+                <div class="budget-card-period">par mois</div>
+            </div>
+            
+            <div class="budget-card">
+                <span class="budget-card-icon">🚇</span>
+                <div class="budget-card-title">Transport</div>
+                <div class="budget-card-amount">25-30€</div>
+                <div class="budget-card-period">par mois</div>
+            </div>
+            
+            <div class="budget-card">
+                <span class="budget-card-icon">🍽️</span>
+                <div class="budget-card-title">Nourriture</div>
+                <div class="budget-card-amount">200-300€</div>
+                <div class="budget-card-period">par mois</div>
+            </div>
+            
+            <div class="budget-card">
+                <span class="budget-card-icon">🏥</span>
+                <div class="budget-card-title">Assurance</div>
+                <div class="budget-card-amount">30-50€</div>
+                <div class="budget-card-period">par mois</div>
+            </div>
+            
+            <div class="budget-card">
+                <span class="budget-card-icon">📱</span>
+                <div class="budget-card-title">Téléphone / Internet</div>
+                <div class="budget-card-amount">15-25€</div>
+                <div class="budget-card-period">par mois</div>
+            </div>
+            
+            <div class="budget-card">
+                <span class="budget-card-icon">🎭</span>
+                <div class="budget-card-title">Activités</div>
+                <div class="budget-card-amount">50-100€</div>
+                <div class="budget-card-period">par mois</div>
+            </div>
+            
+            <div class="budget-card">
+                <span class="budget-card-icon">📚</span>
+                <div class="budget-card-title">Fournitures</div>
+                <div class="budget-card-amount">30-50€</div>
+                <div class="budget-card-period">par mois</div>
+            </div>
+            
+            <div class="budget-card">
+                <span class="budget-card-icon">💡</span>
+                <div class="budget-card-title">Divers</div>
+                <div class="budget-card-amount">50-100€</div>
+                <div class="budget-card-period">par mois</div>
+            </div>
+        </div>
+        
+        <div class="budget-total">
+            <div class="budget-total-label">Budget Mensuel Confortable</div>
+            <div class="budget-total-amount">800-1250€</div>
+            <div style="margin-top: 20px; font-size: 1.1em; opacity: 0.9;">
+                Soit <strong>9 600€ - 15 000€</strong> pour l'année complète
+            </div>
+        </div>
+        
+        <div style="max-width: 900px; margin: 60px auto 0; text-align: center;">
+            <h3 style="font-size: 2em; margin-bottom: 30px; color: var(--primary-gold);">
+                <i class="fas fa-piggy-bank"></i> Sources de Financement
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; text-align: left;">
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px;">
+                    <strong style="color: var(--primary-gold); font-size: 1.2em;">Bourses Erasmus+</strong>
+                    <p style="margin-top: 10px; opacity: 0.9;">250-300€/mois pour échanges universitaires</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px;">
+                    <strong style="color: var(--primary-gold); font-size: 1.2em;">Aide Mobilité</strong>
+                    <p style="margin-top: 10px; opacity: 0.9;">Régions et établissements</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px;">
+                    <strong style="color: var(--primary-gold); font-size: 1.2em;">Rémunération Stage</strong>
+                    <p style="margin-top: 10px; opacity: 0.9;">500-800€/mois selon secteur</p>
+                </div>
+            </div>
+            <p style="margin-top: 40px;"><span class="complete-field" style="font-size: 1.1em;"><i class="fas fa-edit"></i> Budget personnel et sources identifiées : À compléter</span></p>
+        </div>
+    </section>
+
+    <!-- MOTIVATIONS - Section personnelle avec image -->
+    <section id="motivations" class="section">
+        <div class="motivations-section">
+            <div class="motivations-image">
+                <!-- IMAGE: Personne contemplant Prague depuis un point de vue élevé (Petřín), 
+                     atmosphère inspirante et réfléchie, lever/coucher de soleil -->
+                <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800" alt="Vue inspirante Prague">
+            </div>
+            
+            <div class="motivations-content">
+                <h2>Mes Motivations Personnelles</h2>
+                <p>Ce projet de césure à Prague répond à une aspiration profonde qui va bien au-delà du simple enrichissement académique. C'est avant tout une démarche de découverte de soi et du monde qui me pousse vers cette aventure.</p>
+                
+                <p>J'ai toujours été animé par une <strong>curiosité insatiable</strong> pour les autres cultures et les différentes façons de vivre et de penser. Cette ouverture d'esprit, je souhaite la cultiver concrètement en m'immergeant totalement dans un environnement nouveau.</p>
+                
+                <div class="motivations-highlight">
+                    <i class="fas fa-quote-left" style="font-size: 2em; color: var(--primary-gold); margin-bottom: 15px;"></i>
+                    <p style="font-size: 1.2em; margin: 0;">« Certaines leçons de vie ne s'apprennent pas dans les livres mais dans l'expérience directe de l'inconnu. Vivre à l'étranger pendant un an, c'est accepter de se confronter à ses propres limites, de développer sa résilience, et de gagner en autonomie. »</p>
+                </div>
+                
+                <p>Ce projet représente également un <strong>challenge personnel</strong> que je m'impose. Quitter ma zone de confort, construire une nouvelle vie dans un pays où je ne connais personne, naviguer dans une langue et une culture différentes : autant de défis qui me motivent et m'excitent.</p>
+                
+                <p>Sur le plan professionnel, je suis convaincu que cette expérience internationale sera <strong>déterminante pour mon avenir</strong>. Le monde du travail est désormais globalisé, et pouvoir démontrer ma capacité à évoluer dans un contexte multiculturel constituera un atout majeur pour ma carrière.</p>
+                
+                <p>Prague incarne parfaitement l'équilibre que je recherche : une ville suffisamment internationale pour faciliter l'intégration, mais suffisamment authentique pour offrir une véritable immersion culturelle. C'est aussi une ville d'étudiants, ce qui garantit une vie sociale riche et des opportunités de rencontres multiples.</p>
+                
+                <p style="font-weight: 600; color: var(--primary-burgundy); font-size: 1.1em; margin-top: 30px;">Cette césure à Prague sera, j'en suis convaincu, un moment charnière de ma formation, un souvenir marquant qui influencera positivement toute la suite de mon parcours personnel et professionnel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Prêt à Vivre cette Aventure</h3>
+            <p>Ce projet de césure internationale à Prague représente une étape essentielle et parfaitement structurée de mon parcours. En combinant six mois d'études universitaires et six mois de stage professionnel, il offre un équilibre idéal entre approfondissement théorique et expérience pratique.</p>
+            
+            <p>Je suis pleinement conscient des défis que représente une telle expérience, mais c'est précisément cette dimension de challenge qui me motive. Je suis déterminé à saisir cette opportunité et à en tirer le meilleur, tant pour mon développement personnel que pour la construction de mon avenir professionnel.</p>
+            
+            <div style="margin: 50px 0; padding: 40px; background: rgba(212, 175, 55, 0.1); border-radius: 15px; border: 2px solid var(--primary-gold);">
+                <p style="font-size: 1.3em; font-weight: 600; color: var(--primary-gold); margin: 0;">« Cette césure à Prague n'est pas une parenthèse dans mon parcours, mais bien une étape fondamentale qui enrichira considérablement ma formation et ma vision du monde. »</p>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link" title="CV"><i class="fas fa-file-alt"></i></a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Projet de Césure Internationale • Prague 2025-2026</p>
+                <p style="margin-top: 10px; opacity: 0.5;">Conçu avec passion et ambition</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOUTON SCROLL TO TOP -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // SLIDER GALERIE
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.gallery-slide');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Auto-play du slider
+        setInterval(nextSlide, 5000);
+        
+        // NAVBAR AU SCROLL
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const scrollTop = document.querySelector('.scroll-top');
+            
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                scrollTop.classList.add('visible');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTop.classList.remove('visible');
+            }
+        });
+        
+        // ANIMATION TIMELINE AU SCROLL
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const timelineProgress = document.getElementById('timelineProgress');
+        
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        timelineItems.forEach(item => {
+            observer.observe(item);
+        });
+        
+        // Progression de la timeline
+        window.addEventListener('scroll', function() {
+            const timelineContainer = document.querySelector('.timeline-container');
+            if (timelineContainer) {
+                const rect = timelineContainer.getBoundingClientRect();
+                const scrollPercentage = Math.max(0, Math.min(1, -rect.top / (rect.height - window.innerHeight)));
+                timelineProgress.style.height = (scrollPercentage * 100) + '%';
+            }
+        });
+        
+        // SCROLL TO TOP
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // SMOOTH SCROLL POUR LES LIENS DE NAVIGATION
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // ANIMATION DES STATISTIQUES (compteur)
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value.toLocaleString() + (element.dataset.suffix || '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Observer pour les stats
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (statNumber && statNumber.textContent.match(/\d/)) {
+                        const endValue = parseInt(statNumber.textContent.replace(/\D/g, ''));
+                        statNumber.dataset.suffix = statNumber.textContent.replace(/[\d,]/g, '');
+                        animateValue(statNumber, 0, endValue, 2000);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.stat-item').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+    </script>
+</body>
+</html>
