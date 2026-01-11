@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prague 2025 | Mon Projet de Césure Internationale</title>
+    <title>Projet de Mobilité Internationale 2026-2027 | Valentin Prodhomme</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -35,7 +35,7 @@
             overflow-x: hidden;
         }
         
-        /* HERO SECTION - Bannière parallax pleine largeur */
+        /* HERO SECTION */
         .hero {
             height: 100vh;
             position: relative;
@@ -44,8 +44,7 @@
             justify-content: center;
             overflow: hidden;
             background: linear-gradient(135deg, rgba(26, 35, 50, 0.8), rgba(139, 38, 53, 0.7)), 
-                        url('https://images.unsplash.com/photo-1541849546-216549ae216d?w=1920') center/cover;
-            /* IMAGE SUGGESTION: Photo panoramique de Prague au coucher de soleil - Château de Prague, pont Charles, toits rouges */
+                        url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1920') center/cover;
             background-attachment: fixed;
         }
         
@@ -78,7 +77,7 @@
         
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 5em;
+            font-size: 4.5em;
             font-weight: 900;
             margin-bottom: 30px;
             text-shadow: 2px 4px 20px rgba(0,0,0,0.5);
@@ -141,7 +140,7 @@
             opacity: 0.8;
         }
         
-        /* NAVIGATION FIXE */
+        /* NAVIGATION */
         .navbar {
             position: fixed;
             top: 0;
@@ -204,7 +203,7 @@
             width: 100%;
         }
         
-        /* SECTIONS PRINCIPALES */
+        /* SECTIONS */
         .section {
             padding: 120px 40px;
             max-width: 1400px;
@@ -247,75 +246,67 @@
             line-height: 1.8;
         }
         
-        /* GALERIE PRAGUE - Slider interactif */
-        .prague-gallery {
-            position: relative;
-            height: 600px;
+        /* PRÉSENTATION SECTION */
+        .presentation-section {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
             margin: 80px 0;
+        }
+        
+        .presentation-image {
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            position: relative;
+            height: 600px;
         }
         
-        .gallery-slide {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            transition: opacity 1s ease;
-        }
-        
-        .gallery-slide.active {
-            opacity: 1;
-        }
-        
-        .gallery-slide img {
+        .presentation-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.6s ease;
         }
         
-        .gallery-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            color: white;
-            padding: 60px 40px 40px;
-            font-size: 1.5em;
+        .presentation-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .presentation-content h2 {
             font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: var(--dark-navy);
+            margin-bottom: 20px;
         }
         
-        .gallery-controls {
-            position: absolute;
-            top: 50%;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            padding: 0 20px;
-            transform: translateY(-50%);
-        }
-        
-        .gallery-btn {
-            background: rgba(255,255,255,0.3);
-            border: none;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            color: white;
+        .presentation-content h3 {
             font-size: 1.5em;
-            cursor: pointer;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
+            color: var(--primary-burgundy);
+            margin-bottom: 30px;
+            font-weight: 600;
         }
         
-        .gallery-btn:hover {
-            background: rgba(212, 175, 55, 0.9);
-            transform: scale(1.1);
+        .presentation-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.05em;
+            line-height: 1.9;
+            text-align: justify;
         }
         
-        /* CARDS AVEC ICÔNES - Pourquoi une césure */
+        .presentation-highlight {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(139, 38, 53, 0.1));
+            border-left: 4px solid var(--primary-gold);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            color: var(--dark-navy);
+            font-weight: 500;
+        }
+        
+        /* CARDS */
         .reasons-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -376,78 +367,120 @@
         .reason-card p {
             color: var(--text-light);
             line-height: 1.8;
+            text-align: justify;
         }
         
-        /* SECTION PRAGUE - Mise en page immersive */
-        .prague-highlights {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 60px;
-            margin: 80px 0;
-        }
-        
-        .highlight-item {
-            position: relative;
+        /* DESTINATION CARDS */
+        .destination-card {
+            background: white;
+            padding: 40px;
             border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
             overflow: hidden;
-            height: 500px;
-            cursor: pointer;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
         }
         
-        .highlight-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-        
-        .highlight-item:hover .highlight-image {
-            transform: scale(1.1);
-        }
-        
-        .highlight-overlay {
+        .destination-card::before {
+            content: '';
             position: absolute;
-            bottom: 0;
+            top: 0;
             left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(26, 35, 50, 0.95));
-            color: white;
-            padding: 60px 35px 35px;
-            transform: translateY(60%);
-            transition: transform 0.4s ease;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-burgundy));
         }
         
-        .highlight-item:hover .highlight-overlay {
-            transform: translateY(0);
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
         }
         
-        .highlight-overlay h3 {
+        .destination-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .destination-rank {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-burgundy));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .destination-info h3 {
             font-family: 'Playfair Display', serif;
             font-size: 2em;
+            color: var(--dark-navy);
+            margin-bottom: 5px;
+        }
+        
+        .destination-location {
+            color: var(--text-light);
+            font-size: 1.1em;
+        }
+        
+        .destination-reasons {
+            margin-top: 20px;
+        }
+        
+        .destination-reasons p {
+            margin-bottom: 12px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        .destination-reasons p strong {
+            color: var(--dark-navy);
+        }
+        
+        /* EUROPE SECTION */
+        .europe-reasons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        .europe-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+        .europe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .europe-icon {
+            font-size: 3.5em;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+        
+        .europe-card h3 {
+            font-size: 1.5em;
+            color: var(--dark-navy);
             margin-bottom: 15px;
         }
         
-        .highlight-overlay p {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.4s ease 0.2s;
+        .europe-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            text-align: justify;
         }
         
-        .highlight-item:hover .highlight-overlay p {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        /* IMAGE SUGGESTIONS pour prague-highlights:
-           - Pont Charles au lever du soleil
-           - Château de Prague illuminé la nuit
-           - Tramway rouge dans les rues pavées
-           - Place de la Vieille-Ville avec l'horloge astronomique
-           - Vue panoramique sur les toits de Prague
-           - Quartier étudiant animé avec cafés */
-        
-        /* TIMELINE VERTICALE ANIMÉE */
+        /* TIMELINE */
         .timeline-container {
             position: relative;
             padding: 80px 0;
@@ -569,7 +602,7 @@
             margin-bottom: 12px;
         }
         
-        /* BUDGET - Tableau interactif moderne */
+        /* BUDGET */
         .budget-section {
             background: linear-gradient(135deg, var(--dark-navy), var(--accent-teal));
             color: white;
@@ -658,160 +691,34 @@
             color: var(--primary-gold);
         }
         
-        /* STATS ANIMÉES */
-        .stats-section {
-            background: white;
-            padding: 100px 40px;
-            text-align: center;
-        }
-        
-        .stats-grid {
+        .financing-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 60px;
-            max-width: 1200px;
-            margin: 60px auto;
-        }
-        
-        .stat-item {
-            position: relative;
-        }
-        
-        .stat-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.5em;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--primary-gold), var(--primary-burgundy));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 15px;
-            display: block;
-        }
-        
-        .stat-label {
-            font-size: 1.2em;
-            color: var(--text-light);
-            font-weight: 500;
-        }
-        
-        .stat-icon {
-            font-size: 3em;
-            color: var(--primary-gold);
-            opacity: 0.3;
-            margin-bottom: 20px;
-        }
-        
-        /* CARTE INTERACTIVE */
-        .map-section {
-            position: relative;
-            height: 600px;
-            margin: 80px -40px;
-            background: url('https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=1920') center/cover;
-            /* IMAGE SUGGESTION: Carte stylisée de l'Europe centrale avec Prague marquée */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .map-overlay {
-            background: rgba(26, 35, 50, 0.85);
-            backdrop-filter: blur(10px);
-            color: white;
-            padding: 60px;
-            border-radius: 20px;
-            max-width: 600px;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-        }
-        
-        .map-overlay h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5em;
-            margin-bottom: 30px;
-        }
-        
-        .map-distances {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
             gap: 25px;
-            margin-top: 40px;
+            text-align: left;
+            max-width: 900px;
+            margin: 0 auto;
         }
         
-        .map-distance-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+        .financing-item {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
         }
         
-        .distance-city {
-            font-weight: 600;
-            font-size: 1.2em;
+        .financing-item strong {
             color: var(--primary-gold);
-            margin-bottom: 8px;
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 10px;
         }
         
-        .distance-time {
+        .financing-item p {
+            margin-top: 10px;
             opacity: 0.9;
         }
         
-        /* MOTIVATIONS - Section personnelle avec image */
-        .motivations-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-            margin: 100px 0;
-        }
-        
-        .motivations-image {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-            position: relative;
-            height: 700px;
-        }
-        
-        .motivations-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-        
-        .motivations-image:hover img {
-            transform: scale(1.05);
-        }
-        
-        /* IMAGE SUGGESTION: Étudiant contemplant la vue de Prague depuis Petřín, 
-           ou personne marchant sur le pont Charles, atmosphère inspirante */
-        
-        .motivations-content h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3em;
-            color: var(--dark-navy);
-            margin-bottom: 30px;
-        }
-        
-        .motivations-content p {
-            color: var(--text-light);
-            margin-bottom: 25px;
-            font-size: 1.1em;
-            line-height: 1.9;
-        }
-        
-        .motivations-highlight {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(139, 38, 53, 0.1));
-            border-left: 4px solid var(--primary-gold);
-            padding: 30px;
-            border-radius: 10px;
-            margin: 30px 0;
-            font-style: italic;
-            color: var(--dark-navy);
-        }
-        
-        /* FOOTER ÉLÉGANT */
+        /* FOOTER */
         .footer {
             background: var(--dark-navy);
             color: white;
@@ -838,34 +745,7 @@
             max-width: 800px;
             margin: 0 auto 40px;
             line-height: 1.8;
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            margin: 50px 0;
-        }
-        
-        .social-link {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5em;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-        
-        .social-link:hover {
-            background: var(--primary-gold);
-            color: var(--dark-navy);
-            transform: translateY(-5px);
-            border-color: var(--primary-gold);
+            text-align: justify;
         }
         
         .footer-bottom {
@@ -874,6 +754,36 @@
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             opacity: 0.6;
             font-size: 0.9em;
+        }
+        
+        /* SCROLL TOP BUTTON */
+        .scroll-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gold);
+            color: var(--dark-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
         }
         
         /* ANIMATIONS */
@@ -905,29 +815,12 @@
             }
         }
         
-        /* CHAMPS À COMPLÉTER - Style moderne */
-        .complete-field {
-            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
-            padding: 15px 25px;
-            border-radius: 30px;
-            font-style: italic;
-            color: #856404;
-            display: inline-block;
-            border: 2px dashed #ffc107;
-            transition: all 0.3s ease;
-        }
-        
-        .complete-field:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.3);
-        }
-        
         /* RESPONSIVE */
         @media (max-width: 1024px) {
             .hero h1 { font-size: 3.5em; }
             .section-title { font-size: 2.5em; }
-            .prague-highlights { grid-template-columns: 1fr; }
-            .motivations-section { grid-template-columns: 1fr; }
+            .presentation-section { grid-template-columns: 1fr; }
+            .europe-reasons { grid-template-columns: 1fr; }
             .timeline-line { left: 30px; }
             .timeline-item { flex-direction: column !important; padding-left: 80px; }
             .timeline-content { width: 100%; }
@@ -940,309 +833,207 @@
             .section { padding: 80px 20px; }
             .reasons-grid { grid-template-columns: 1fr; }
             .budget-section { margin: 40px -20px; }
-            .map-section { margin: 40px -20px; height: 500px; }
-        }
-        
-        /* EFFET PARALLAX pour sections avec images de fond */
-        .parallax-section {
-            background-attachment: fixed;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-        
-        /* BOUTON SCROLL TO TOP */
-        .scroll-top {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            width: 60px;
-            height: 60px;
-            background: var(--primary-gold);
-            color: var(--dark-navy);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5em;
-            cursor: pointer;
-            opacity: 0;
-            transition: all 0.3s ease;
-            z-index: 999;
-            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
-        }
-        
-        .scroll-top.visible {
-            opacity: 1;
-        }
-        
-        .scroll-top:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
         }
     </style>
 </head>
 <body>
     
-    <!-- NAVIGATION FIXE -->
+    <!-- NAVIGATION -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="nav-logo">Prague 2025</div>
+            <div class="nav-logo">Mobilité 2026</div>
             <ul class="nav-links">
-                <li><a href="#cesure">La Césure</a></li>
-                <li><a href="#prague">Prague</a></li>
+                <li><a href="#presentation">Présentation</a></li>
+                <li><a href="#projet">Mon projet</a></li>
+                <li><a href="#europe">Pourquoi l'Europe</a></li>
+                <li><a href="#voeux">Mes vœux</a></li>
                 <li><a href="#roadmap">Roadmap</a></li>
                 <li><a href="#budget">Budget</a></li>
-                <li><a href="#motivations">Motivations</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- HERO SECTION - Bannière parallax immersive -->
-    <section class="hero parallax-section">
+    <!-- HERO -->
+    <section class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <div class="hero-subtitle">Année de Césure 2025-2026</div>
-            <h1>Prague</h1>
-            <div class="hero-tagline">12 mois d'immersion au cœur de l'Europe</div>
-            <a href="#cesure" class="cta-button">Découvrir mon projet</a>
+            <div class="hero-subtitle">Année Internationale 2026-2027</div>
+            <h1>Cap sur l'Europe</h1>
+            <div class="hero-tagline">6 mois d'études • 6 mois de stage</div>
+            <a href="#presentation" class="cta-button">Découvrir mon projet</a>
         </div>
         <div class="scroll-indicator">
             <i class="fas fa-chevron-down"></i>
         </div>
     </section>
 
-    <!-- GALERIE PRAGUE - Slider interactif -->
-    <div class="prague-gallery">
-        <div class="gallery-slide active">
-            <!-- IMAGE: Pont Charles au lever du soleil, atmosphère dorée -->
-            <img src="https://images.unsplash.com/photo-1592906209472-a36b1f3782ef?w=1920" alt="Pont Charles Prague">
-            <div class="gallery-caption">Le Pont Charles, symbole historique de Prague</div>
-        </div>
-        <div class="gallery-slide">
-            <!-- IMAGE: Château de Prague illuminé la nuit -->
-            <img src="https://images.unsplash.com/photo-1541849546-216549ae216d?w=1920" alt="Château de Prague">
-            <div class="gallery-caption">Le Château de Prague dominant la ville</div>
-        </div>
-        <div class="gallery-slide">
-            <!-- IMAGE: Place de la Vieille-Ville avec horloge astronomique -->
-            <img src="https://images.unsplash.com/photo-1607265386926-37c529828101?w=1920" alt="Vieille-Ville Prague">
-            <div class="gallery-caption">La Place de la Vieille-Ville et son horloge astronomique</div>
-        </div>
-        <div class="gallery-slide">
-            <!-- IMAGE: Toits rouges de Prague vue panoramique -->
-            <img src="https://images.unsplash.com/photo-1541849546-216549ae216d?w=1920" alt="Toits de Prague">
-            <div class="gallery-caption">Les toits rouges emblématiques de Prague</div>
-        </div>
+    <!-- PRÉSENTATION -->
+    <section id="presentation" class="section">
+        <h2 class="section-title">Présentation</h2>
         
-        <div class="gallery-controls">
-            <button class="gallery-btn" onclick="previousSlide()"><i class="fas fa-chevron-left"></i></button>
-            <button class="gallery-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
-        </div>
-    </div>
-
-    <!-- SECTION CÉSURE -->
-    <section id="cesure" class="section">
-        <h2 class="section-title">Pourquoi une Césure Internationale ?</h2>
-        <p class="section-subtitle">Une année dédiée au développement personnel, académique et professionnel dans un environnement multiculturel stimulant.</p>
-        
-        <div class="reasons-grid">
-            <div class="reason-card">
-                <i class="fas fa-user-graduate reason-icon"></i>
-                <h3>Développement Personnel</h3>
-                <p>Vivre à l'étranger pendant un an favorise l'autonomie, la capacité d'adaptation et la confiance en soi. C'est l'occasion de se découvrir dans un environnement nouveau et de développer une maturité unique.</p>
+        <div class="presentation-section">
+            <div class="presentation-image">
+                <img src="images/Val.jpg" alt="Valentin Prodhomme">
             </div>
             
-            <div class="reason-card">
-                <i class="fas fa-book-open reason-icon"></i>
-                <h3>Enrichissement Académique</h3>
-                <p>Étudier dans une université étrangère expose à de nouvelles méthodes pédagogiques et perspectives. Cette diversité d'approches stimule la créativité et encourage la pensée critique.</p>
-            </div>
-            
-            <div class="reason-card">
-                <i class="fas fa-globe-europe reason-icon"></i>
-                <h3>Ouverture Culturelle</h3>
-                <p>S'immerger dans une culture différente, découvrir de nouvelles façons de penser et de travailler. Une expérience qui élargit considérablement les horizons personnels et intellectuels.</p>
-            </div>
-            
-            <div class="reason-card">
-                <i class="fas fa-briefcase reason-icon"></i>
-                <h3>Immersion Professionnelle</h3>
-                <p>Réaliser un stage de six mois à l'étranger offre une expérience concrète du monde du travail international et permet de développer des compétences interculturelles très recherchées.</p>
-            </div>
-            
-            <div class="reason-card">
-                <i class="fas fa-rocket reason-icon"></i>
-                <h3>Gain de Maturité</h3>
-                <p>Gérer sa vie quotidienne dans un pays étranger, surmonter les défis de l'expatriation : autant d'expériences qui forgent le caractère et renforcent l'autonomie.</p>
-            </div>
-            
-            <div class="reason-card">
-                <i class="fas fa-chart-line reason-icon"></i>
-                <h3>Atout Carrière</h3>
-                <p>Un différenciateur majeur sur le marché de l'emploi. Les recruteurs valorisent les profils ayant démontré leur capacité à évoluer dans des environnements internationaux.</p>
+            <div class="presentation-content">
+                <h2>Valentin Prodhomme</h2>
+                <h3>Étudiant en Master CGAO – SICG</h3>
+                <p>Après une licence CCA, j'ai choisi de me spécialiser en contrôle de gestion après plusieurs expériences dans le domaine. Mon parcours reflète mon intérêt pour les chiffres, l'analyse financière et la performance en entreprise.</p>
+                
+                <p>Mon stage chez Joris Ide, entreprise détenue par le groupe irlandais Kingspan, m'a permis de travailler dans un environnement international. J'ai passé une partie de ce stage aux côtés d'un stagiaire irlandais et cela a renforcé mon envie de partir à l'étranger.</p>
+                
+                <div class="presentation-highlight">
+                    <strong>Mon objectif professionnel :</strong> devenir contrôleur de gestion ou contrôleur financier dans un environnement international.
+                </div>
+                
+                <p>Cette année de mobilité représente pour moi l'opportunité de sortir de ma zone de confort et d'élargir mon réseau pour le futur.</p>
             </div>
         </div>
     </section>
 
-    <!-- STATS SECTION -->
-    <section class="stats-section">
-        <h2 class="section-title">Prague en Chiffres</h2>
-        <div class="stats-grid">
-            <div class="stat-item">
-                <i class="fas fa-users stat-icon"></i>
-                <span class="stat-number">130K+</span>
-                <div class="stat-label">Étudiants</div>
-            </div>
-            <div class="stat-item">
-                <i class="fas fa-university stat-icon"></i>
-                <span class="stat-number">30+</span>
-                <div class="stat-label">Universités</div>
-            </div>
-            <div class="stat-item">
-                <i class="fas fa-euro-sign stat-icon"></i>
-                <span class="stat-number">800€</span>
-                <div class="stat-label">Budget mensuel</div>
-            </div>
-            <div class="stat-item">
-                <i class="fas fa-shield-alt stat-icon"></i>
-                <span class="stat-number">Top 10</span>
-                <div class="stat-label">Villes les plus sûres</div>
-            </div>
-        </div>
-    </section>
+    <!-- MON PROJET -->
+    <section id="projet" class="section section-alternate">
+        <h2 class="section-title">Mon Projet Académique et Professionnel</h2>
 
-    <!-- SECTION PRAGUE - Highlights visuels -->
-    <section id="prague" class="section section-alternate">
-        <h2 class="section-title">Pourquoi Prague ?</h2>
-        <p class="section-subtitle">Une destination qui combine excellence académique, dynamisme économique, richesse culturelle et qualité de vie exceptionnelle au cœur de l'Europe.</p>
         
-        <div class="prague-highlights">
-            <div class="highlight-item">
-                <!-- IMAGE: Étudiants dans un café animé de Prague -->
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800" alt="Vie étudiante Prague" class="highlight-image">
-                <div class="highlight-overlay">
-                    <h3>Ville Étudiante Dynamique</h3>
-                    <p>Plus de 130 000 étudiants dont une forte proportion d'internationaux. Une atmosphère cosmopolite qui crée un environnement stimulant pour les études et les échanges interculturels.</p>
-                </div>
-            </div>
-            
-            <div class="highlight-item">
-                <!-- IMAGE: Architecture historique de Prague, rues pavées -->
-                <img src="https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=800" alt="Culture Prague" class="highlight-image">
-                <div class="highlight-overlay">
-                    <h3>Richesse Culturelle</h3>
-                    <p>Patrimoine mondial UNESCO, théâtres, musées, concerts et festivals tout au long de l'année. Une vie culturelle exceptionnelle dans un cadre architectural unique.</p>
-                </div>
-            </div>
-            
-            <div class="highlight-item">
-                <!-- IMAGE: Quartier d'affaires moderne de Prague -->
-                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800" alt="Business Prague" class="highlight-image">
-                <div class="highlight-overlay">
-                    <h3>Écosystème Économique Attractif</h3>
-                    <p>Hub européen pour la tech, services financiers, et industrie. De nombreuses opportunités de stages dans des entreprises internationales innovantes.</p>
-                </div>
-            </div>
-            
-            <div class="highlight-item">
-                <!-- IMAGE: Carte de l'Europe avec Prague au centre -->
-                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800" alt="Position Europe" class="highlight-image">
-                <div class="highlight-overlay">
-                    <h3>Position Stratégique</h3>
-                    <p>Au cœur de l'Europe : Berlin à 4h, Vienne à 3h, Budapest à 6h. Connexions aériennes directes vers toutes les capitales européennes.</p>
-                </div>
-            </div>
-            
-            <div class="highlight-item">
-                <!-- IMAGE: Restaurant ou marché avec prix abordables -->
-                <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800" alt="Coût vie Prague" class="highlight-image">
-                <div class="highlight-overlay">
-                    <h3>Coût de Vie Raisonnable</h3>
-                    <p>Qualité de vie élevée à un prix nettement inférieur aux autres capitales européennes. Budget étudiant confortable de 800-1000€/mois.</p>
-                </div>
-            </div>
-            
-            <div class="highlight-item">
-                <!-- IMAGE: Université Charles ou bibliothèque universitaire -->
-                <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800" alt="Universités Prague" class="highlight-image">
-                <div class="highlight-overlay">
-                    <h3>Excellence Académique</h3>
-                    <p>Universités de renommée internationale dont l'Université Charles (fondée en 1348). Programmes en anglais et standards académiques élevés reconnus en Europe.</p>
-                    <p style="margin-top: 20px;"><span class="complete-field">Université visée : À compléter</span></p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CARTE INTERACTIVE - Position géographique -->
-    <div class="map-section parallax-section">
-        <div class="map-overlay">
-            <h3><i class="fas fa-map-marked-alt"></i> Prague, Au Cœur de l'Europe</h3>
-            <p>Une position géographique idéale pour explorer le continent pendant les week-ends et vacances universitaires.</p>
-            
-            <div class="map-distances">
-                <div class="map-distance-item">
-                    <div class="distance-city"><i class="fas fa-train"></i> Berlin</div>
-                    <div class="distance-time">4h en train</div>
-                </div>
-                <div class="map-distance-item">
-                    <div class="distance-city"><i class="fas fa-train"></i> Vienne</div>
-                    <div class="distance-time">3h en train</div>
-                </div>
-                <div class="map-distance-item">
-                    <div class="distance-city"><i class="fas fa-train"></i> Budapest</div>
-                    <div class="distance-time">6h en train</div>
-                </div>
-                <div class="map-distance-item">
-                    <div class="distance-city"><i class="fas fa-plane"></i> Paris</div>
-                    <div class="distance-time">1h45 en vol</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SECTION OBJECTIFS -->
-    <section class="section">
-        <h2 class="section-title">Mes Objectifs pour cette Césure</h2>
-        <p class="section-subtitle">Un projet structuré combinant études universitaires et expérience professionnelle pour maximiser les apprentissages et préparer mon avenir.</p>
-        
-        <div class="reasons-grid">
-            <div class="reason-card">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin: 60px 0;">
+            <div class="reason-card" style="padding: 60px 45px;">
                 <i class="fas fa-graduation-cap reason-icon"></i>
-                <h3>6 Mois d'Études Universitaires</h3>
-                <p>Approfondir mes connaissances dans mon domaine de spécialisation tout en découvrant de nouvelles approches pédagogiques. Participer à des projets collaboratifs multiculturels et développer mon réseau académique international.</p>
-                <p style="margin-top: 15px; font-weight: 600; color: var(--primary-burgundy);">Renforcement de l'anglais académique et professionnel</p>
+                <h3>Objectif Académique</h3>
+                <p style="margin-bottom: 20px;">Mon objectif à travers cette année internationale est de compléter ma formation en contrôle de gestion par une approche européenne qui est probablement différente de celle enseignée en France. Après une L3 CCA et une première année de Master CGAO – SICG, je souhaite comprendre comment le contrôle de gestion est enseigné, pensé et appliqué dans d'autres pays européens.</p>
+
+				<p style="margin-bottom: 20px;">Le contrôle de gestion est fortement influencé par la culture des entreprises, les méthodes de pilotage de la performance et les outils utilisés. Étudier à l'étranger me permettra de comparer les approches pédagogiques, les différences dans les méthodes d'analyse, dans la manière de construire les indicateurs et de les interpréter. Je souhaite donc élargir ma vision du métier en dehors du cadre français, et prendre du recul sur ce que j'ai appris jusqu'à maintenant.</p>
+				<p style="margin-bottom: 20px;">Ce départ arrive à un moment important de mon parcours. J'ai fait le choix de rester en formation initiale en Master 1 malgré des offres d'alternance pour pouvoir partir à l'étranger. J'ai souhaité réaliser cette mobilité entre le Master 1 et le Master 2 et non en L3 car je voulais d'abord découvrir le Master 1 CGAO à l'IGR. Cela me permet aujourd'hui de partir avec des bases que je pourrai confronter à d'autres méthodes d'enseignement et d'analyse.</p>
+				<p style="margin-bottom: 20px;">Le programme "année internationale" correspond parfaitement à ce que je cherchais car il me permet de combiner un semestre académique et un stage long. Suivre des cours entièrement en anglais est également un enjeu majeur pour moi. Mon objectif étant d'améliorer significativement ma maîtrise de la langue, à l'oral comme à l'écrit. Cela sera un atout pour la suite de mes études et pour mon insertion professionnelle.</p>
+                
             </div>
             
-            <div class="reason-card">
-                <i class="fas fa-building reason-icon"></i>
-                <h3>6 Mois de Stage Professionnel</h3>
-                <p>Immersion complète dans le monde du travail international. Contribuer à des projets concrets, développer des compétences techniques et managériales, et affiner mon projet professionnel.</p>
-                <p style="margin-top: 15px; font-weight: 600; color: var(--primary-burgundy);">Expérience terrain dans un environnement multiculturel</p>
-            </div>
-            
-            <div class="reason-card">
-                <i class="fas fa-puzzle-piece reason-icon"></i>
-                <h3>Compétences Ciblées</h3>
-                <p><strong>Linguistiques :</strong> Anglais professionnel + bases de tchèque<br>
-                <strong>Interculturelles :</strong> Travail en équipes multiculturelles<br>
-                <strong>Analytiques :</strong> Résolution de problèmes complexes<br>
-                <strong>Professionnelles :</strong> Compétences techniques du domaine</p>
-            </div>
-            
-            <div class="reason-card">
-                <i class="fas fa-trophy reason-icon"></i>
-                <h3>Impact sur mon Parcours</h3>
-                <p>Aborder le Master 2 avec une maturité accrue, une vision internationale et une expérience concrète. Constituer un différenciateur important sur le CV et développer un réseau professionnel européen précieux pour l'avenir.</p>
+            <div class="reason-card" style="padding: 60px 45px;">
+                <i class="fas fa-briefcase reason-icon"></i>
+                <h3>Objectif Professionnel</h3>
+                <p style="margin-bottom: 20px;">Sur le plan professionnel, cette année internationale a pour objectif de me permettre de réaliser un stage de six mois dans un environnement international ou à forte dimension internationale. Ce stage va me permettre de tester mes compétences dans un cadre nouveau et exigeant et me confronter à des méthodes de travail différentes.</p>
+
+<p style="margin-bottom: 20px;">Mon objectif est de me mettre volontairement en difficulté en travaillant dans une autre langue pour développer des compétences essentielles telles que l'adaptabilité et la capacité à collaborer avec des équipes internationales. Le contrôle de gestion étant un métier dans lequel on est en interaction constante avec différents services et interlocuteurs cette expérience me semble importante pour préparer mon avenir professionnel.</p>
+
+<p style="margin-bottom: 20px;">Lors de mon stage chez Joris Ide l'année dernière j'ai évolué dans un contexte international et travaillé avec des collaborateurs de différentes nationalités notamment un stagiaire irlandais. Cette expérience m'a fait réaliser mon intérêt pour les environnements internationaux et m'a donné envie de construire mon parcours dans cette direction.</p>
+
+<p style="margin-bottom: 20px;">Le choix de partir à l'étranger maintenant répond également à une réflexion de long terme. Une expérience de mobilité est plus difficile à mettre en place après les études en dehors de dispositifs comme le VIE. Réaliser cette césure pendant mon cursus me permet donc d'engranger une expérience professionnelle internationale tout en étant encore étudiant. Cette année est importante pour moi car j'ai la conviction que cela peut me permettre de renforcer mon employabilité à la sortie du Master et cela va me permettre de me démarquer sur le marché du travail.</p>
+
+<p style="margin-bottom: 20px;">Enfin, je vois cette expérience comme un moyen d'élargir mon réseau professionnel et surtout de me créer des contacts étrangers. De plus, cela va me permettre de mieux comprendre le fonctionnement des entreprises dans différents contextes et de valider mon projet de carrière en tant que contrôleur de gestion ou contrôleur financier dans un environnement international.</p>
+                
             </div>
         </div>
     </section>
 
-    <!-- ROADMAP - Timeline animée -->
-    <section id="roadmap" class="section section-alternate">
+    <!-- POURQUOI L'EUROPE -->
+    <section id="europe" class="section">
+        <h2 class="section-title">Pourquoi l'Europe ?</h2>
+        <p class="section-subtitle">Un choix réfléchi</p>
+        
+        <div class="europe-reasons">
+            <div class="europe-card">
+                <i class="fas fa-map-marker-alt europe-icon"></i>
+                <h3>Proximité Géographique</h3>
+                <p>J'ai fait le choix de privilégier des destinations européennes pour des raisons à la fois pratiques et personnelles. Rester sur le même fuseau horaire et à une distance raisonnable de la France pourra faciliter l'installation et l'adaptation notamment au début du séjour.</p>
+				<br><p>Cela me permet aussi de conserver un lien avec ma famille, ce qui me rassure dans le cadre d'une première mobilité longue.</p>
+				<br><p>Cette proximité ne m'empêchera pas d'être dépaysé et pour autant je pourrais tout de même me concentrer pleinement sur les études, le stage et l'intégration dans ce nouvel environnement.</p>
+            </div>
+            
+            <div class="europe-card">
+                <i class="fas fa-users europe-icon"></i>
+                <h3>Proximité Culturelle</h3>
+                <p>L'Europe me permet d'avoir certaines références culturelles communes tout en me permettant de découvrir des différences de modes de vie, de travail et d'enseignement. </p>
+				<br><p>Cet équilibre me semble idéal pour une expérience à l'étranger pour faciliter mon intégration.</p>
+				
+            </div>
+            
+            <div class="europe-card">
+                <i class="fas fa-mountain europe-icon"></i>
+                <h3>Véritable Défi</h3>
+                <p>Même en Europe, partir à l'étranger reste un vrai défi. Étudier en anglais, s'adapter à de nouvelles méthodes et vivre dans un autre pays va me faire sortir de ma zone de confort. </p>
+				<br><p>C'est précisément ce que je recherche à travers cette mobilité.</p>
+				<p>Cette expérience me permettra de développer mon autonomie, ma capacité d'adaptation et mon ouverture d'esprit.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MES VŒUX -->
+    <section id="voeux" class="section section-alternate">
+        <h2 class="section-title">Mes Vœux de Mobilité</h2>
+        
+        <div class="destination-card">
+            <div class="destination-header">
+                <div class="destination-rank">#1</div>
+                <div class="destination-info">
+                    <h3>Czech University of Life Sciences Prague</h3>
+                    <div class="destination-location"><i class="fas fa-map-pin"></i> Prague, République Tchèque</div>
+                </div>
+            </div>
+            <div class="destination-reasons">
+				<p><strong>Université :</strong> La Czech University of Life Sciences Prague propose des enseignements en gestion en anglais, avec des contenus adaptés à un parcours en contrôle de gestion ce qui conforte mon intérêt premier pour cette destination.</p>
+                <p><strong>Retours concrets et conseils :</strong> Clervie Roy, une étudiante avec qui j'ai déjà été en cours, est actuellement à Prague et m'a fait des retours très positifs sur l'université, la vie étudiante et les démarches pratiques. Ses conseils me donnent une vision claire du projet.</p>
+                <p><strong>Capitale dynamique au cœur de l'Europe :</strong> Prague a une vie étudiante très animée avec plus de 130 000 étudiants et une forte proportion d'internationaux. L'atmosphère est cosmopolite et stimulante. De plus, Prague se situe au coeur de l'europe et permet d'avoir accès rapidement à d'autres pays européens.</p>
+                <p><strong>Richesse culturelle :</strong> La ville possède une identité culturelle forte ce qui rend forcément le cadre de vie enrichissant au quotidien.</p>
+				<p><strong>Coût :</strong>Prague offre un coût de la vie plus accessible que de nombreuses capitales européennes</p>
+				<p><strong>Sécurité :</strong>Prague est une ville globalement sûre, ce qui permet de vivre l'expérience à l'étranger de manière plus sereine.</p>
+                <p><strong>Bonus :</strong> Je suis passionné de football et sais que Prague compte 2 clubs avec une ferveur importante et c'est un point que j'adore.</p>
+            </div>
+        </div>
+        
+        <div class="destination-card">
+            <div class="destination-header">
+                <div class="destination-rank">#2</div>
+                <div class="destination-info">
+                    <h3>Budapest Business School (BGE)</h3>
+                    <div class="destination-location"><i class="fas fa-map-pin"></i> Budapest, Hongrie</div>
+                </div>
+            </div>
+            <div class="destination-reasons">   
+			<p><strong>Université :</strong> Budapest Business School est une université spécialisée en gestion et est reconnue pour ses liens avec le monde professionnel et son orientation internationale.</p>			
+			<p><strong>Retours concrets et conseils :</strong> J'ai également eu des retours de Loris Gonet actuellement à Budapest et il m'a également fait des retours très positifs sur l'université et la vie étudiante.</p>
+            <p><strong>Capitale vivante :</strong> Budapest est une ville très animée, avec beaucoup d'étudiants Erasmus et internationaux, ce qui crée une vraie dynamique d'immersion au quotidien.</p>
+			<p><strong>Vie étudiante :</strong> La vie étudiante est très développée, ce qui facilite l'intégration et les rencontres dès les premières semaines.</p>
+			<p><strong>Coût de la vie :</strong> Le coût de la vie est 20% moins cher qu'à Rennes d'après Loris ce qui est plus que raisonnable pour une capitale européenne.</p>
+			<p><strong>Europe centrale :</strong> Sa position géographique permet de découvrir facilement d'autres pays de la région lors de vacances.</p>
+			</div>
+        </div>
+        
+        <div class="destination-card">
+            <div class="destination-header">
+                <div class="destination-rank">#3</div>
+                <div class="destination-info">
+                    <h3>Poznan University of Economics and Business</h3>
+                    <div class="destination-location"><i class="fas fa-map-pin"></i> Poznań, Pologne</div>
+                </div>
+            </div>
+            <div class="destination-reasons">
+                <p><strong>Ville étudiante :</strong> Poznań accueille une population étudiante importante, ce qui crée une ambiance jeune et cela facilite l'intégration.</p>
+				<p><strong>Coût de la vie :</strong> Le coût de la vie est plus accessible que dans beaucoup de grandes villes européennes.</p>
+				<p><strong>Ville à taille humaine :</strong> Poznań est une ville facile à prendre en main.</p>
+				<p><strong>Vie locale et sportive :</strong> Le club de football de Poznań a un public très engagé, cela participe à l'ambiance et à la vie locale d'autant plus que je suis fan de football.</p>
+
+            </div>
+        </div>
+        
+        <div class="destination-card">
+            <div class="destination-header">
+                <div class="destination-rank">#4</div>
+                <div class="destination-info">
+                    <h3>University of South-Eastern Norway</h3>
+                    <div class="destination-location"><i class="fas fa-map-pin"></i> Hønefoss, Norvège</div>
+                </div>
+            </div>
+            <div class="destination-reasons">
+                <p><strong>Opportunité nordique :</strong> Permet de découvrir le système d'enseignement scandinave et ses spécificités.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="section">
         <h2 class="section-title">Roadmap du Projet</h2>
-        <p class="section-subtitle">Un planning détaillé en 5 étapes pour assurer le succès de cette année internationale.</p>
+        <p class="section-subtitle">Un planning structuré en cinq étapes pour assurer le succès de cette année de mobilité.</p>
         
         <div class="timeline-container">
             <div class="timeline-line"></div>
@@ -1252,12 +1043,11 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <div class="timeline-number">1</div>
-                    <h3>Préparation (Avant le départ)</h3>
-                    <p><strong><i class="fas fa-search"></i> Recherche approfondie :</strong> Comparaison des universités pragoises, contenus pédagogiques, modalités d'admission et partenariats internationaux.</p>
+                    <h3>Préparation</h3>
                     <p><strong><i class="fas fa-file-alt"></i> Constitution du dossier :</strong> Relevés de notes, lettres de motivation, lettres de recommandation et attestations diverses.</p>
-                    <p><strong><i class="fas fa-language"></i> Préparation linguistique :</strong> Renforcement de l'anglais académique et initiation au tchèque de base pour faciliter le quotidien.</p>
-                    <p><strong><i class="fas fa-check-circle"></i> Démarches administratives :</strong> Validation de la césure auprès de l'établissement actuel et préparation des documents pour l'inscription à Prague.</p>
-                    <p style="margin-top: 20px;"><span class="complete-field"><i class="fas fa-calendar-alt"></i> Calendrier de préparation : À compléter selon deadlines</span></p>
+                    <p><strong><i class="fas fa-language"></i> Préparation linguistique :</strong> Renforcement de l'anglais et initiation aux bases de la langue du pays pour faciliter le quotidien.</p>
+                    <p><strong><i class="fas fa-check-circle"></i> Démarches administratives :</strong> Validation de la césure auprès de l'IGR et préparation des documents pour l'inscription à Prague.</p>
+					<p><strong><i class="fas fa-check-circle"></i> Prise d'informations :</strong> Prise d'information auprès de Clervie Roy (étudiante actuellement à Prague) sur la vie là-bas, les coûts et l'accompagnement Erasmus.</p>
                 </div>
             </div>
             
@@ -1266,11 +1056,11 @@
                 <div class="timeline-content">
                     <div class="timeline-number">2</div>
                     <h3>Organisation Logistique</h3>
-                    <p><strong><i class="fas fa-euro-sign"></i> Budget détaillé :</strong> Élaboration d'un budget complet couvrant tous les aspects de la vie sur place pour une année.</p>
-                    <p><strong><i class="fas fa-home"></i> Recherche de logement :</strong> Options variées à Prague - résidences universitaires (200-400€/mois), colocations (300-500€/mois), ou studios (500-800€/mois). Privilégier un quartier bien desservi et proche de l'université.</p>
+                    <p><strong><i class="fas fa-euro-sign"></i> Budget détaillé :</strong> Élaboration d'un budget complet couvrant tous les aspects de la vie sur place pour le semestre.</p>
+                    <p><strong><i class="fas fa-home"></i> Recherche de logement :</strong> Colocations ou studios (500-800€/mois).</p>
                     <p><strong><i class="fas fa-shield-alt"></i> Assurances et santé :</strong> Souscription assurance santé internationale, obtention carte européenne d'assurance maladie.</p>
                     <p><strong><i class="fas fa-plane"></i> Transport :</strong> Réservation billets d'avion et organisation du transport des affaires personnelles.</p>
-                    <p><strong><i class="fas fa-university"></i> Documents officiels :</strong> Passeport, carte d'identité, justificatifs d'études, ouverture potentielle d'un compte bancaire tchèque.</p>
+                    <p><strong><i class="fas fa-university"></i> Documents officiels :</strong> Passeport, carte d'identité, justificatifs d'études, comptes bancaires adaptés à l'international.</p>
                 </div>
             </div>
             
@@ -1278,11 +1068,11 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <div class="timeline-number">3</div>
-                    <h3>Semestre d'Études (Mois 1 à 6)</h3>
-                    <p><strong><i class="fas fa-users"></i> Intégration :</strong> Participation active aux semaines d'orientation pour étudiants internationaux. Rencontres et informations pratiques essentielles.</p>
-                    <p><strong><i class="fas fa-book"></i> Adaptation académique :</strong> Découverte des méthodes pédagogiques tchèques, travail en autonomie accrue, projets de groupe internationaux. Une diversité enrichissante pour l'expérience académique.</p>
-                    <p><strong><i class="fas fa-heart"></i> Vie étudiante :</strong> Implication dans associations étudiantes, clubs culturels ou sportifs. Événements culturels, concerts, expositions et festivals pour approfondir la compréhension de la culture tchèque.</p>
-                    <p><strong><i class="fas fa-search-dollar"></i> Anticipation du stage :</strong> Début de la recherche de stage dès le 3-4ème mois pour sécuriser une opportunité de qualité correspondant aux objectifs professionnels.</p>
+                    <h3>Semestre d'Études</h3>
+                    <p><strong><i class="fas fa-users"></i> Intégration :</strong> Participation aux semaines d'intégration pour étudiants internationaux. Rencontres et informations pratiques essentielles.</p>
+                    <p><strong><i class="fas fa-book"></i> Adaptation académique :</strong> Découverte des méthodes pédagogiques tchèques, travail en autonomie, projets de groupe internationaux.</p>
+                    <p><strong><i class="fas fa-heart"></i> Vie étudiante :</strong> Événements culturels, concerts, expositions et visites pour découvrir la culture tchèque.</p>
+                    <p><strong><i class="fas fa-search-dollar"></i> Anticipation du stage :</strong> Début de la recherche de stage pour sécuriser rapidement une opportunité professionnelle.</p>
                 </div>
             </div>
             
@@ -1290,11 +1080,9 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <div class="timeline-number">4</div>
-                    <h3>Stage Professionnel (Mois 7 à 12)</h3>
-                    <p><strong><i class="fas fa-industry"></i> Marché du travail pragois :</strong> Nombreuses opportunités dans la tech (Google, Microsoft, Oracle, startups), services financiers, conseil, industrie automobile (Škoda), tourisme, secteur créatif.</p>
-                    <p><strong><i class="fas fa-tasks"></i> Objectifs du stage :</strong> Acquérir une expérience concrète, développer des compétences techniques spécifiques, comprendre le fonctionnement d'une entreprise internationale, constituer un réseau professionnel durable.</p>
+                    <h3>Stage</h3>
                     <p><strong><i class="fas fa-globe"></i> Immersion multiculturelle :</strong> Collaboration quotidienne avec des collègues de nationalités différentes, adaptation aux codes professionnels locaux, contribution à des projets internationaux.</p>
-                    <p><strong><i class="fas fa-compass"></i> Validation du projet professionnel :</strong> Tester concrètement les aspirations de carrière, confirmer ou ajuster les choix d'orientation, identifier des opportunités pour l'après-Master.</p>
+                    <p><strong><i class="fas fa-compass"></i> Validation du projet professionnel :</strong> Tester concrètement les aspirations de carrière et identifier des opportunités pour l'après-Master.</p>
                 </div>
             </div>
             
@@ -1302,33 +1090,31 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <div class="timeline-number">5</div>
-                    <h3>Retour et Valorisation</h3>
-                    <p><strong><i class="fas fa-medal"></i> Compétences acquises :</strong> Maîtrise renforcée de l'anglais, capacité démontrée à évoluer en environnement international, autonomie et maturité accrues, compétences techniques développées, vision élargie du domaine.</p>
-                    <p><strong><i class="fas fa-graduation-cap"></i> Impact sur le Master 2 :</strong> Vision plus claire des objectifs professionnels, meilleure compréhension du marché du travail, capacité renforcée à gérer des projets complexes en autonomie.</p>
-                    <p><strong><i class="fas fa-briefcase"></i> Atout carrière :</strong> Différenciateur significatif témoignant de curiosité intellectuelle, capacité d'initiative et ouverture internationale. Réseau développé précieux pour futures recherches d'emploi.</p>
-                    <p><strong><i class="fas fa-share-alt"></i> Valorisation :</strong> Mise à jour CV et LinkedIn, rédaction rapport de césure, partage d'expérience avec futurs candidats à la mobilité.</p>
+                    <h3>Retour</h3>
+                    <p><strong><i class="fas fa-medal"></i> Compétences acquises :</strong> Maîtrise renforcée de l'anglais, capacité démontrée à évoluer en environnement international, autonomie et maturité améliorée, compétences techniques développées, vision élargie du contrôle de gestion.</p>
+                    <p><strong><i class="fas fa-briefcase"></i> Atout carrière :</strong> Différenciateur significatif, capacité d'initiative et ouverture internationale. Réseau développé précieux pour futures recherches d'emploi.</p>
+                    <p><strong><i class="fas fa-share-alt"></i> Valorisation :</strong> Mise à jour CV et LinkedIn,  partage d'expérience avec futurs candidats à la mobilité si nécessaire.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- BUDGET - Section immersive -->
+    <!-- BUDGET -->
     <section id="budget" class="budget-section">
         <h2 class="section-title" style="color: white;">Budget Prévisionnel</h2>
-        <p class="budget-intro">Une estimation réaliste des dépenses mensuelles et annuelles à Prague, basée sur les standards actuels du coût de la vie dans la capitale tchèque.</p>
         
         <div class="budget-cards">
             <div class="budget-card">
                 <span class="budget-card-icon">🏠</span>
                 <div class="budget-card-title">Logement</div>
-                <div class="budget-card-amount">400-600€</div>
+                <div class="budget-card-amount">600-800€</div>
                 <div class="budget-card-period">par mois</div>
             </div>
             
             <div class="budget-card">
                 <span class="budget-card-icon">🚇</span>
                 <div class="budget-card-title">Transport</div>
-                <div class="budget-card-amount">25-30€</div>
+                <div class="budget-card-amount">5-20€</div>
                 <div class="budget-card-period">par mois</div>
             </div>
             
@@ -1347,16 +1133,9 @@
             </div>
             
             <div class="budget-card">
-                <span class="budget-card-icon">📱</span>
-                <div class="budget-card-title">Téléphone / Internet</div>
-                <div class="budget-card-amount">15-25€</div>
-                <div class="budget-card-period">par mois</div>
-            </div>
-            
-            <div class="budget-card">
                 <span class="budget-card-icon">🎭</span>
-                <div class="budget-card-title">Activités</div>
-                <div class="budget-card-amount">50-100€</div>
+                <div class="budget-card-title">Loisirs</div>
+                <div class="budget-card-amount">50-150€</div>
                 <div class="budget-card-period">par mois</div>
             </div>
             
@@ -1376,10 +1155,10 @@
         </div>
         
         <div class="budget-total">
-            <div class="budget-total-label">Budget Mensuel Confortable</div>
-            <div class="budget-total-amount">800-1250€</div>
+            <div class="budget-total-label">Budget Mensuel Estimé</div>
+            <div class="budget-total-amount">1000-1500€</div>
             <div style="margin-top: 20px; font-size: 1.1em; opacity: 0.9;">
-                Soit <strong>9 600€ - 15 000€</strong> pour l'année complète
+                Soit environ <strong>6 000€ - 9 000€</strong> pour le semestre d'études
             </div>
         </div>
         
@@ -1387,109 +1166,43 @@
             <h3 style="font-size: 2em; margin-bottom: 30px; color: var(--primary-gold);">
                 <i class="fas fa-piggy-bank"></i> Sources de Financement
             </h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; text-align: left;">
-                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px;">
-                    <strong style="color: var(--primary-gold); font-size: 1.2em;">Bourses Erasmus+</strong>
-                    <p style="margin-top: 10px; opacity: 0.9;">250-300€/mois pour échanges universitaires</p>
+            <div class="financing-grid">
+                <div class="financing-item">
+                    <strong>Bourses Erasmus+ (Groupe 2)</strong>
+                    <p>270-370€/mois pour échanges universitaires</p>
+                    <p>250€/mois de complément (ALD + boursier)</p>
                 </div>
-                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px;">
-                    <strong style="color: var(--primary-gold); font-size: 1.2em;">Aide Mobilité</strong>
-                    <p style="margin-top: 10px; opacity: 0.9;">Régions et établissements</p>
+                <div class="financing-item">
+                    <strong>B-Monde Mobilité</strong>
+                    <p>360€/mois</p>
                 </div>
-                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px;">
-                    <strong style="color: var(--primary-gold); font-size: 1.2em;">Rémunération Stage</strong>
-                    <p style="margin-top: 10px; opacity: 0.9;">500-800€/mois selon secteur</p>
+                <div class="financing-item">
+                    <strong>Bourse AMI CROUS</strong>
+                    <p>400€/mois (sous réserve d'éligibilité)</p>
                 </div>
             </div>
-            <p style="margin-top: 40px;"><span class="complete-field" style="font-size: 1.1em;"><i class="fas fa-edit"></i> Budget personnel et sources identifiées : À compléter</span></p>
-        </div>
-    </section>
-
-    <!-- MOTIVATIONS - Section personnelle avec image -->
-    <section id="motivations" class="section">
-        <div class="motivations-section">
-            <div class="motivations-image">
-                <!-- IMAGE: Personne contemplant Prague depuis un point de vue élevé (Petřín), 
-                     atmosphère inspirante et réfléchie, lever/coucher de soleil -->
-                <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800" alt="Vue inspirante Prague">
-            </div>
-            
-            <div class="motivations-content">
-                <h2>Mes Motivations Personnelles</h2>
-                <p>Ce projet de césure à Prague répond à une aspiration profonde qui va bien au-delà du simple enrichissement académique. C'est avant tout une démarche de découverte de soi et du monde qui me pousse vers cette aventure.</p>
-                
-                <p>J'ai toujours été animé par une <strong>curiosité insatiable</strong> pour les autres cultures et les différentes façons de vivre et de penser. Cette ouverture d'esprit, je souhaite la cultiver concrètement en m'immergeant totalement dans un environnement nouveau.</p>
-                
-                <div class="motivations-highlight">
-                    <i class="fas fa-quote-left" style="font-size: 2em; color: var(--primary-gold); margin-bottom: 15px;"></i>
-                    <p style="font-size: 1.2em; margin: 0;">« Certaines leçons de vie ne s'apprennent pas dans les livres mais dans l'expérience directe de l'inconnu. Vivre à l'étranger pendant un an, c'est accepter de se confronter à ses propres limites, de développer sa résilience, et de gagner en autonomie. »</p>
-                </div>
-                
-                <p>Ce projet représente également un <strong>challenge personnel</strong> que je m'impose. Quitter ma zone de confort, construire une nouvelle vie dans un pays où je ne connais personne, naviguer dans une langue et une culture différentes : autant de défis qui me motivent et m'excitent.</p>
-                
-                <p>Sur le plan professionnel, je suis convaincu que cette expérience internationale sera <strong>déterminante pour mon avenir</strong>. Le monde du travail est désormais globalisé, et pouvoir démontrer ma capacité à évoluer dans un contexte multiculturel constituera un atout majeur pour ma carrière.</p>
-                
-                <p>Prague incarne parfaitement l'équilibre que je recherche : une ville suffisamment internationale pour faciliter l'intégration, mais suffisamment authentique pour offrir une véritable immersion culturelle. C'est aussi une ville d'étudiants, ce qui garantit une vie sociale riche et des opportunités de rencontres multiples.</p>
-                
-                <p style="font-weight: 600; color: var(--primary-burgundy); font-size: 1.1em; margin-top: 30px;">Cette césure à Prague sera, j'en suis convaincu, un moment charnière de ma formation, un souvenir marquant qui influencera positivement toute la suite de mon parcours personnel et professionnel.</p>
-            </div>
+            <p style="margin-top: 40px; font-size: 1.05em; opacity: 0.95;">J'ai également de l'épargne disponible grâce à mes jobs saisonniers. Si nécessaire, je peux envisager un emprunt étudiant pour compléter le financement.</p>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-content">
-            <h3>Prêt à Vivre cette Aventure</h3>
-            <p>Ce projet de césure internationale à Prague représente une étape essentielle et parfaitement structurée de mon parcours. En combinant six mois d'études universitaires et six mois de stage professionnel, il offre un équilibre idéal entre approfondissement théorique et expérience pratique.</p>
+            <h3>Prêt pour cette Aventure Européenne</h3>
+            <p>Ce projet de mobilité s'ajoute de manière cohérente dans mon parcours. L'alternance entre six mois d'études universitaires et six mois de stage me permet de trouver un bon équilibre entre cours et expérience professionnelle concrète.</p>
             
-            <p>Je suis pleinement conscient des défis que représente une telle expérience, mais c'est précisément cette dimension de challenge qui me motive. Je suis déterminé à saisir cette opportunité et à en tirer le meilleur, tant pour mon développement personnel que pour la construction de mon avenir professionnel.</p>
+            <p>Je sais que cette expérience me réserve de nombreux défis qui nécessitent de sortir de ma zone de confort. C'est justement ce qui me motive. Je suis prêt à m'investir pleinement pour en tirer le maximum.</p>
             
-            <div style="margin: 50px 0; padding: 40px; background: rgba(212, 175, 55, 0.1); border-radius: 15px; border: 2px solid var(--primary-gold);">
-                <p style="font-size: 1.3em; font-weight: 600; color: var(--primary-gold); margin: 0;">« Cette césure à Prague n'est pas une parenthèse dans mon parcours, mais bien une étape fondamentale qui enrichira considérablement ma formation et ma vision du monde. »</p>
-            </div>
-            
-            <div class="social-links">
-                <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
-                <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="social-link" title="CV"><i class="fas fa-file-alt"></i></a>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>Projet de Césure Internationale • Prague 2025-2026</p>
-                <p style="margin-top: 10px; opacity: 0.5;">Conçu avec passion et ambition</p>
-            </div>
         </div>
     </footer>
 
-    <!-- BOUTON SCROLL TO TOP -->
+    <!-- SCROLL TOP BUTTON -->
     <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
         <i class="fas fa-arrow-up"></i>
     </div>
 
     <script>
-        // SLIDER GALERIE
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.gallery-slide');
-        
-        function showSlide(n) {
-            slides.forEach(slide => slide.classList.remove('active'));
-            currentSlide = (n + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-        }
-        
-        function nextSlide() {
-            showSlide(currentSlide + 1);
-        }
-        
-        function previousSlide() {
-            showSlide(currentSlide - 1);
-        }
-        
-        // Auto-play du slider
-        setInterval(nextSlide, 5000);
-        
-        // NAVBAR AU SCROLL
+        // NAVBAR SCROLL
         window.addEventListener('scroll', function() {
             const navbar = document.querySelector('.navbar');
             const scrollTop = document.querySelector('.scroll-top');
@@ -1503,7 +1216,7 @@
             }
         });
         
-        // ANIMATION TIMELINE AU SCROLL
+        // TIMELINE ANIMATION
         const timelineItems = document.querySelectorAll('.timeline-item');
         const timelineProgress = document.getElementById('timelineProgress');
         
@@ -1524,7 +1237,7 @@
             observer.observe(item);
         });
         
-        // Progression de la timeline
+        // Timeline progress
         window.addEventListener('scroll', function() {
             const timelineContainer = document.querySelector('.timeline-container');
             if (timelineContainer) {
@@ -1542,7 +1255,7 @@
             });
         }
         
-        // SMOOTH SCROLL POUR LES LIENS DE NAVIGATION
+        // SMOOTH SCROLL
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -1554,40 +1267,6 @@
                     });
                 }
             });
-        });
-        
-        // ANIMATION DES STATISTIQUES (compteur)
-        function animateValue(element, start, end, duration) {
-            let startTimestamp = null;
-            const step = (timestamp) => {
-                if (!startTimestamp) startTimestamp = timestamp;
-                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                const value = Math.floor(progress * (end - start) + start);
-                element.textContent = value.toLocaleString() + (element.dataset.suffix || '');
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                }
-            };
-            window.requestAnimationFrame(step);
-        }
-        
-        // Observer pour les stats
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
-                    entry.target.classList.add('animated');
-                    const statNumber = entry.target.querySelector('.stat-number');
-                    if (statNumber && statNumber.textContent.match(/\d/)) {
-                        const endValue = parseInt(statNumber.textContent.replace(/\D/g, ''));
-                        statNumber.dataset.suffix = statNumber.textContent.replace(/[\d,]/g, '');
-                        animateValue(statNumber, 0, endValue, 2000);
-                    }
-                }
-            });
-        }, { threshold: 0.5 });
-        
-        document.querySelectorAll('.stat-item').forEach(stat => {
-            statsObserver.observe(stat);
         });
     </script>
 </body>
